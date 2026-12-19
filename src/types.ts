@@ -52,6 +52,11 @@ export interface Chapter {
     url: string;
 }
 
+export interface MangaHistory {
+    manga: Manga;
+    opened: number;
+}
+
 export enum ReaderDirection {
     Vertical = "Vertical",
     RightToLeft = "Right-To-Left",

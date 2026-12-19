@@ -3,12 +3,13 @@ import { StatusBar } from 'react-native';
 import { createStaticNavigation, DarkTheme, StaticParamList } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useDispatch, useSelector } from 'react-redux';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CategoryList from './screens/CategoryList';
 import Library from './screens/Library';
+import History from './screens/History';
 import MangaCard from './screens/MangaCard';
 import SourceList from './screens/SourceList';
 import SourcePage from './screens/SourcePage';
@@ -27,6 +28,18 @@ const BottomTabs = createBottomTabNavigator({
                 tabBarIcon: ({ focused }) => (
                     <MaterialIcons
                         name="local-library"
+                        size={24}
+                        color={focused ? "#5A5A5A" : "#444444"}
+                    />
+                )
+            }
+        },
+        History: {
+            screen: History,
+            options: {
+                tabBarIcon: ({ focused }) => (
+                    <MaterialIcons
+                        name={"history"}
                         size={24}
                         color={focused ? "#5A5A5A" : "#444444"}
                     />

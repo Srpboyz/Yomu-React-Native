@@ -70,6 +70,7 @@ const Reader = ({ route }: Props) => {
         setPageCount(0)
         setLoading(true)
 
+        fetch(`${httpAddress}/history/${chapter.manga}`, { method: "POST" })
         fetch(`${httpAddress}/chapter/${chapter.id}/pages`)
             .then(res => res.json().then(data => {
                 if (!cancelled) { setPageCount(data.pages) }
