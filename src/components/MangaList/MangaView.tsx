@@ -1,8 +1,8 @@
 import React, { memo, useState } from "react";
 import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { ImageBackground } from "expo-image";
-import { Manga, ReduxState } from "../types";
 import { useSelector } from "react-redux";
+import { ImageBackground } from "expo-image";
+import { Manga, ReduxState } from "../../types";
 
 interface Props {
     manga: Manga;
@@ -22,7 +22,7 @@ const MangaView = (props: Props) => {
     const thumbnailChildren = manga.library
         ? (
             <>
-                <Image style={{ width: 20, height: 20, position: "absolute", top: 5, left: 5 }} source={require("../../assets/book.png")} />
+                <Image style={{ width: 20, height: 20, position: "absolute", top: 5, left: 5 }} source={require("../../../assets/book.png")} />
                 <Image style={{ width: 20, height: 20, position: "absolute", top: 5, right: 5 }} source={{ uri: `${httpAddress}/sources/${manga.source}/icon` }} />
             </>
         )

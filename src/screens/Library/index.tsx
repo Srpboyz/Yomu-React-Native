@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FlatList, Modal, Text, TextInput, View } from "react-native";
+import { Modal, Text, TextInput, View } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import { Route, TabBar, TabView } from "react-native-tab-view";
 import { AdvancedCheckbox } from "react-native-advanced-checkbox";
 import { useSelector } from "react-redux";
 import ImageButton from "../../components/ImageButton";
-import MangaView from "../../components/MangaView";
+import MangaList from "../../components/MangaList";
 import { Category, Manga, ReduxState } from "../../types";
 import { sse, EventType } from "../../sse";
 
@@ -177,6 +177,17 @@ const Library = () => {
         )
     }
 
+
+    const updateSelectedMangas = (manga: Manga) => {
+        setSelectedMangas(selectedMangas => {
+            if (!selectedMangas.includes(manga)) {
+                return [...selectedMangas, manga]
+            }
+            return selectedMangas.filter(m => m.id !== manga.id)
+        })
+    }
+
+
     const renderTabBar = (props: any, showTabBar: boolean) => (
         <TabBar
             {...props}
@@ -211,40 +222,17 @@ const Library = () => {
                     placeholder="Search..."
                     onChangeText={(text: string) => updateFilteredMangas(text, mangas)}
                 />
-                <FlatList
-                    contentContainerStyle={{ alignItems: "center", justifyContent: "center", gap: 5, paddingBottom: 10 }}
-                    columnWrapperStyle={{ gap: 10 }}
-                    numColumns={2}
-                    data={mangas}
-                    renderItem={({ item }) => {
-                        return (
-                            <MangaView
-                                key={`library-manga-${item.id}`}
-                                manga={item}
-                                isSelected={selectedMangas.includes(item)}
-                                onPress={() => {
-                                    if (selectedMangas.length > 0) {
-                                        setSelectedMangas(selectedMangas => {
-                                            if (!selectedMangas.includes(item)) {
-                                                return [...selectedMangas, item]
-                                            }
-                                            return selectedMangas.filter(manga => manga.id !== item.id)
-                                        })
-                                    } else {
-                                        navigation.navigate("MangaCard", { manga: { ...item } })
-                                    }
-                                }}
-                                onLongPress={() => {
-                                    setSelectedMangas(selectedMangas => {
-                                        if (!selectedMangas.includes(item)) {
-                                            return [...selectedMangas, item]
-                                        }
-                                        return selectedMangas.filter(manga => manga.id !== item.id)
-                                    })
-                                }}
-                            />
-                        )
+                <MangaList
+                    mangas={mangas}
+                    selectedMangas={selectedMangas}
+                    refresh={false}
+                    displaySpinner={false}
+                    onMangaPress={(manga) => {
+                        selectedMangas.length > 0
+                            ? updateSelectedMangas(manga)
+                            : navigation.navigate("MangaCard", { manga: { ...manga } })
                     }}
+                    onMangaLongPress={updateSelectedMangas}
                 />
             </>
         )

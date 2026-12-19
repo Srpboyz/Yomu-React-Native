@@ -1,6 +1,7 @@
 import { useEffect, useState, memo } from "react";
 import { TextInput } from "react-native";
 import { useSelector } from "react-redux";
+import { useNavigation } from '@react-navigation/native';
 import MangaList from "../../components/MangaList";
 import { Manga, ReduxState, Source } from "../../types";
 import { sse, EventType } from "../../sse";
@@ -14,6 +15,7 @@ const SearchMangas = ({ source }: Props) => {
     const [searchText, setSearchText] = useState<string>("")
     const [hasSpinner, setSpinner] = useState<boolean>(false)
     const httpAddress = useSelector((state: ReduxState) => state.httpAddress)
+    const navigation = useNavigation();
 
 
     useEffect(() => {
@@ -76,7 +78,12 @@ const SearchMangas = ({ source }: Props) => {
                 placeholder="Search..."
                 onSubmitEditing={(event) => setSearchText(event.nativeEvent.text)}
             />
-            <MangaList mangas={mangas} refresh={false} displaySpinner={hasSpinner} />
+            <MangaList
+                mangas={mangas}
+                refresh={false}
+                displaySpinner={hasSpinner}
+                onMangaPress={(manga) => { navigation.navigate("MangaCard", { manga: { ...manga } }) }}
+            />
         </>
     )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState, memo } from "react";
 import { Alert } from "react-native";
 import { useSelector } from "react-redux";
+import { useNavigation } from '@react-navigation/native';
 import MangaList from "../../components/MangaList";
 import { Manga, ReduxState, Source } from "../../types";
 import { sse, EventType } from "../../sse";
@@ -16,6 +17,7 @@ const LatestMangas = ({ source }: Props) => {
     const [refresh, setRefresh] = useState<boolean>(false)
     const [isLoading, setLoading] = useState<boolean>(false)
     const httpAddress = useSelector((state: ReduxState) => state.httpAddress)
+    const navigation = useNavigation();
 
 
     useEffect(() => {
@@ -88,8 +90,9 @@ const LatestMangas = ({ source }: Props) => {
             mangas={mangas}
             refresh={refresh}
             onRefresh={reset}
-            onEndReached={() => { if (mangas.length !== 0) setPage(page + 1) }}
             displaySpinner={canLoadMore && !refresh}
+            onEndReached={() => { if (mangas.length !== 0) setPage(page + 1) }}
+            onMangaPress={(manga) => { navigation.navigate("MangaCard", { manga: { ...manga } }) }}
         />
     )
 }
